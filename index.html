@@ -75,109 +75,158 @@
   </main>
 
   <section id="christmas-tree-page" class="container tree-page">
-  <h1>🎄 THE WILLOWS FAMILY CHRISTMAS TREE 🎄</h1>
-  <p class="intro">Together, we make Christmas magic!</p>
+  <h1>THE WILLOWS FAMILY CHRISTMAS TREE</h1>
+  <p class="tree-subtitle">Together, we make Christmas magic!</p>
 
-  <div class="tree-star">⭐</div>
-  <div class="christmas-tree">
-    <div class="tree-layer layer-one">
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span>
-    </div>
-    <div class="tree-layer layer-two">
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span>
-    </div>
-    <div class="tree-layer layer-three">
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span>
-    </div>
-    <div class="tree-layer layer-four">
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-      <span class="bauble"></span><span class="bauble"></span>
-    </div>
+  <div class="star">⭐</div>
+  <div class="tree">
+    <div id="tree-branches"></div>
+    <div class="trunk"></div>
   </div>
-  <div class="tree-trunk"></div>
 
-  <p class="tree-message">
-    Every child who joins adds a little sparkle to our Christmas tree! ✨
-  </p>
-  <div id="tree-children" class="tree-children">Loading our Christmas magic...</div>
+  <p class="tree-message">Every child adds a little sparkle to our Christmas tree! ✨</p>
+  <p id="tree-status">Loading our Christmas magic...</p>
 </section>
 
 <style>
-.tree-page { text-align: center; }
-.tree-star { font-size: 48px; margin-top: 20px; }
-.christmas-tree {
-  width: 100%;
-  max-width: 390px;
-  margin: 0 auto;
-  padding: 0 8px;
+.tree-page { text-align:center; overflow:hidden; }
+.tree-subtitle { font-style:italic; color:#9a7025; }
+.star { font-size:64px; filter:drop-shadow(0 0 12px gold); margin:12px 0 0; }
+.tree { max-width:680px; margin:auto; position:relative; padding-bottom:0; }
+#tree-branches {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  padding:0 4px;
 }
-.tree-layer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: -3px auto 0;
-  padding: 12px 5px;
-  background: linear-gradient(135deg,#176b38,#064522);
-  clip-path: polygon(50% 0,100% 100%,0 100%);
-  min-height: 75px;
-  gap: 9px;
+.branch-row {
+  display:grid;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(2px,1.3vw,12px);
+  min-height:82px;
+  padding:10px 8px;
+  margin-top:-5px;
+  border-radius:48% 48% 18% 18% / 25% 25% 18% 18%;
+  background:
+    radial-gradient(ellipse at 25% 25%,#4c9a50 0 2px,transparent 3px),
+    radial-gradient(ellipse at 70% 60%,#8ab45a 0 2px,transparent 3px),
+    linear-gradient(135deg,#0d6532,#1b793c 48%,#064522);
+  box-shadow:inset 0 8px 12px #ffffff20, 0 7px 8px #123b2025;
 }
-.layer-one { width: 42%; }
-.layer-two { width: 65%; }
-.layer-three { width: 84%; }
-.layer-four { width: 100%; }
+.branch-row:nth-child(1) { width:24%; min-height:76px; }
+.branch-row:nth-child(2) { width:43%; }
+.branch-row:nth-child(3) { width:62%; }
+.branch-row:nth-child(4) { width:82%; }
+.branch-row:nth-child(5) { width:100%; }
 .bauble {
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#e7c45b,#a77a18);
-  border: 2px solid #fff0b5;
-  box-shadow: 0 0 9px #ffe38a;
+  width:clamp(31px,7.5vw,57px);
+  height:clamp(31px,7.5vw,57px);
+  border-radius:50%;
+  justify-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:3px;
+  color:white;
+  font-size:clamp(7px,1.5vw,11px);
+  line-height:1.05;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  text-align:center;
+  border:2px solid #f8e4a4;
+  box-shadow:inset -5px -6px 9px #0004,inset 4px 4px 8px #fff7,0 3px 7px #0005;
 }
-.tree-trunk {
-  width: 55px;
-  height: 48px;
-  background: #79502d;
-  margin: 0 auto;
+.bauble::before {
+  content:"";
+  position:absolute;
+  top:-7px;
+  width:10px;
+  height:7px;
+  background:linear-gradient(90deg,#b68b35,#fff0a5,#9a6b19);
+  border-radius:3px 3px 0 0;
 }
-.tree-message { margin-top: 24px; font-style: italic; }
-.tree-children {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 9px;
-  margin-top: 20px;
+.bauble:nth-child(4n+1) { background:radial-gradient(circle at 30% 25%,#ffb0a7,#d51e2d 55%,#7d0716); }
+.bauble:nth-child(4n+2) { background:radial-gradient(circle at 30% 25%,#fff0a0,#d99b18 55%,#80500b); }
+.bauble:nth-child(4n+3) { background:radial-gradient(circle at 30% 25%,#9be8ff,#167fc0 55%,#06406c); }
+.bauble:nth-child(4n) { background:radial-gradient(circle at 30% 25%,#a9f2b1,#168b45 55%,#07532b); }
+.bauble.confirmed {
+  animation:glow 1.8s ease-in-out infinite alternate;
+  box-shadow:0 0 10px #ffe77b,0 0 20px #ffe77b,inset -5px -6px 9px #0004,inset 4px 4px 8px #fff7;
 }
-.tree-child {
-  padding: 10px 5px;
-  border-radius: 12px;
-  background: #f0f5ef;
-  color: #245c35;
-  font-weight: bold;
+.bauble.empty { opacity:.82; }
+@keyframes glow {
+  from { filter:brightness(1); }
+  to { filter:brightness(1.45); }
 }
-.tree-child.confirmed {
-  background: #dff5df;
-  box-shadow: 0 0 12px #e6c85b;
-  animation: sparkle 2s infinite alternate;
+.trunk {
+  width:65px;
+  height:55px;
+  margin:-2px auto 0;
+  background:linear-gradient(90deg,#59351e,#a36a36,#684020);
+  border-radius:5px;
 }
-@keyframes sparkle {
-  from { box-shadow: 0 0 5px #e6c85b; }
-  to { box-shadow: 0 0 17px #e6c85b; }
+.tree-message { margin-top:24px; color:#28633a; font-style:italic; }
+#tree-status { color:#28633a; font-weight:bold; }
+@media(max-width:480px) {
+  .branch-row { min-height:65px; padding:8px 3px; }
+  .branch-row:nth-child(5) { gap:1px; }
+  .bauble { border-width:1px; }
 }
 </style>
 
 <script>
+async function loadChristmasTree() {
+  const area = document.getElementById("tree-branches");
+  const status = document.getElementById("tree-status");
+  if (!area) return;
+
+  const { data, error } = await db
+    .from("participants")
+    .select("child_name, participation_status")
+    .order("child_name");
+
+  if (error) {
+    status.textContent = "Could not load the tree. Please refresh.";
+    return;
+  }
+
+  area.innerHTML = "";
+  const rowSizes = [1, 3, 5, 7, 11];
+  let index = 0;
+
+  rowSizes.forEach(size => {
+    const row = document.createElement("div");
+    row.className = "branch-row";
+    row.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+
+    for (let i = 0; i < size; i++) {
+      const child = data[index++];
+      const bauble = document.createElement("div");
+      bauble.className = "bauble";
+
+      if (child && child.participation_status === "confirmed") {
+        bauble.classList.add("confirmed");
+        bauble.textContent = child.child_name;
+        bauble.title = child.child_name;
+      } else {
+        bauble.classList.add("empty");
+        bauble.textContent = "✦";
+      }
+
+      row.appendChild(bauble);
+    }
+    area.appendChild(row);
+  });
+
+  status.textContent = `${data.length} little Christmas stars in The Willows family!`;
+}
+
+loadChristmasTree();
+</script>
 async function loadChristmasTree() {
   const area = document.getElementById("tree-children");
   if (!area) return;
