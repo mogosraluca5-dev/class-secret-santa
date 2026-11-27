@@ -74,6 +74,144 @@
     <footer>🎁 Let the Christmas magic begin! 🎁</footer>
   </main>
 
+  <section id="christmas-tree-page" class="container tree-page">
+  <h1>🎄 THE WILLOWS FAMILY CHRISTMAS TREE 🎄</h1>
+  <p class="intro">Together, we make Christmas magic!</p>
+
+  <div class="tree-star">⭐</div>
+  <div class="christmas-tree">
+    <div class="tree-layer layer-one">
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span>
+    </div>
+    <div class="tree-layer layer-two">
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span>
+    </div>
+    <div class="tree-layer layer-three">
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span>
+    </div>
+    <div class="tree-layer layer-four">
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+      <span class="bauble"></span><span class="bauble"></span>
+    </div>
+  </div>
+  <div class="tree-trunk"></div>
+
+  <p class="tree-message">
+    Every child who joins adds a little sparkle to our Christmas tree! ✨
+  </p>
+  <div id="tree-children" class="tree-children">Loading our Christmas magic...</div>
+</section>
+
+<style>
+.tree-page { text-align: center; }
+.tree-star { font-size: 48px; margin-top: 20px; }
+.christmas-tree {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+.tree-layer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: -3px auto 0;
+  padding: 12px 5px;
+  background: linear-gradient(135deg,#176b38,#064522);
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+  min-height: 75px;
+  gap: 9px;
+}
+.layer-one { width: 42%; }
+.layer-two { width: 65%; }
+.layer-three { width: 84%; }
+.layer-four { width: 100%; }
+.bauble {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#e7c45b,#a77a18);
+  border: 2px solid #fff0b5;
+  box-shadow: 0 0 9px #ffe38a;
+}
+.tree-trunk {
+  width: 55px;
+  height: 48px;
+  background: #79502d;
+  margin: 0 auto;
+}
+.tree-message { margin-top: 24px; font-style: italic; }
+.tree-children {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin-top: 20px;
+}
+.tree-child {
+  padding: 10px 5px;
+  border-radius: 12px;
+  background: #f0f5ef;
+  color: #245c35;
+  font-weight: bold;
+}
+.tree-child.confirmed {
+  background: #dff5df;
+  box-shadow: 0 0 12px #e6c85b;
+  animation: sparkle 2s infinite alternate;
+}
+@keyframes sparkle {
+  from { box-shadow: 0 0 5px #e6c85b; }
+  to { box-shadow: 0 0 17px #e6c85b; }
+}
+</style>
+
+<script>
+async function loadChristmasTree() {
+  const area = document.getElementById("tree-children");
+  if (!area) return;
+
+  const { data, error } = await db
+    .from("participants")
+    .select("child_name, participation_status")
+    .order("child_name");
+
+  if (error) {
+    area.textContent = "Could not load the Christmas tree.";
+    return;
+  }
+
+  area.innerHTML = "";
+
+  data.forEach(child => {
+    const item = document.createElement("div");
+    item.className = "tree-child";
+
+    if (child.participation_status === "confirmed") {
+      item.classList.add("confirmed");
+      item.textContent = "🎄 " + child.child_name + " ✨";
+    } else {
+      item.textContent = "🎁";
+    }
+
+    area.appendChild(item);
+  });
+}
+
+loadChristmasTree();
+</script>
+
   <script>
     const SUPABASE_URL = "https://rlhtlkngyjxgsfmuzaed.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_onBl8SMexD-NR2-ZZSaBkw_gBaclOwf";
