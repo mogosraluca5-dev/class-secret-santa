@@ -266,6 +266,33 @@
 .countdown-box p {
   font-size: 20px;
   font-weight: bold;
+}.tree {
+  position: relative;
+}
+
+.tree::after {
+  content: "";
+  display: block;
+  width: 240px;
+  height: 55px;
+  margin: -5px auto 20px;
+  background: radial-gradient(ellipse, #ffffff 0%, #eef7ff 55%, #c9dff2 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 25px #ffffffaa;
+  position: relative;
+  z-index: 2;
+}
+
+.snowflakes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: white;
+  font-size: 22px;
+  animation: snowfall 8s linear infinite;
 }</style>
 
 <script>
