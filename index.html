@@ -81,8 +81,24 @@
   <div class="star">⭐</div>
   <div class="tree">
     <div id="tree-branches"></div>
-    <div class="trunk"></div>
+    <div class="trunk"></div><div class="gifts">
+  <div class="gift red"><span>✦</span></div>
+  <div class="gift gold"><span>✦</span></div>
+  <div class="gift green"><span>✦</span></div>
+  <div class="gift blue"><span>✦</span></div>
+  <div class="gift red small"><span>✦</span></div>
+  <div class="gift gold small"><span>✦</span></div>
+</div>
+  </div><div class="countdowns">
+  <div class="countdown-box">
+    <h3>🎅 Until the drawing opens</h3>
+    <p id="draw-countdown">Waiting for the invitation...</p>
   </div>
+  <div class="countdown-box">
+    <h3>🎄 Until Christmas celebration</h3>
+    <p id="party-countdown">Loading...</p>
+  </div>
+</div>
 
   <p class="tree-message">Every child adds a little sparkle to our Christmas tree! ✨</p>
   <p id="tree-status">Loading our Christmas magic...</p>
@@ -176,7 +192,80 @@
   .branch-row:nth-child(5) { gap:1px; }
   .bauble { border-width:1px; }
 }
-</style>
+.tree-page {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    #06152f 0%,
+    #102b50 55%,
+    #dcecff 100%
+  );
+  color: white;
+  border: 2px solid #d8b45c;
+  border-radius: 18px;
+}
+
+.tree-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%, white 98%, transparent),
+    radial-gradient(2px 2px at 30% 35%, #ffe9a6 98%, transparent),
+    radial-gradient(2px 2px at 55% 12%, white 98%, transparent),
+    radial-gradient(2px 2px at 75% 28%, white 98%, transparent),
+    radial-gradient(2px 2px at 90% 50%, #ffe9a6 98%, transparent),
+    radial-gradient(2px 2px at 45% 65%, white 98%, transparent);
+  background-size: 230px 190px;
+}
+
+.tree-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(3px 3px at 20% 20%, white 98%, transparent),
+    radial-gradient(2px 2px at 70% 40%, white 98%, transparent),
+    radial-gradient(3px 3px at 45% 80%, white 98%, transparent);
+  background-size: 130px 150px;
+  animation: snowfall 9s linear infinite;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 40px 300px; }
+}.countdowns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px auto;
+}
+
+.countdown-box {
+  background: #092b20;
+  color: #ffe6a0;
+  border: 2px solid #e6bd61;
+  border-radius: 15px;
+  padding: 15px;
+  width: min(100%, 280px);
+  box-shadow: 0 0 15px #f5d77a66;
+}
+
+.countdown-box h3 {
+  font-size: 17px;
+}
+
+.countdown-box p {
+  font-size: 20px;
+  font-weight: bold;
+}</style>
 
 <script>
 async function loadChristmasTree() {
@@ -351,5 +440,40 @@ loadChristmasTree();
 
     loadChildren();
   </script>
-</body>
+<script>
+const INVITATION_SENT_AT = null;
+
+function updateCountdowns() {
+  const now = new Date();
+  const partyDate = new Date(2026, 11, 18, 15, 15, 0);
+
+  const drawText = document.getElementById("draw-countdown");
+  const partyText = document.getElementById("party-countdown");
+
+  function formatTime(target) {
+    const diff = target - now;
+    if (diff <= 0) return "The time has arrived!";
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    return `${days} days • ${hours} hours • ${minutes} minutes • ${seconds} seconds`;
+  }
+
+  if (!INVITATION_SENT_AT) {
+    drawText.textContent = "Opens 5 days after the invitation is sent";
+  } else {
+    const drawDate = new Date(INVITATION_SENT_AT);
+    drawDate.setDate(drawDate.getDate() + 5);
+    drawText.textContent = formatTime(drawDate);
+  }
+
+  partyText.textContent = formatTime(partyDate);
+}
+
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+</script></body>
 </html>
