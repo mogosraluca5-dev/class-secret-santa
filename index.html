@@ -225,7 +225,7 @@ async function loadChristmasTree() {
   status.textContent = `${data.length} little Christmas stars in The Willows family!`;
 }
 
-loadChristmasTree();
+document.addEventListener("DOMContentLoaded", loadChristmasTree);
 </script>
 async function loadChristmasTree() {
   const area = document.getElementById("tree-children");
