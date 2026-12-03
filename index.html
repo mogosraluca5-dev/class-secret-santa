@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Secret Santa - The Willows</title>
+<title>The Willows - Christmas Name Draw</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -11,657 +11,278 @@
 
 body {
   margin: 0;
-  padding: 20px 12px;
   min-height: 100vh;
+  padding: 25px 12px;
   font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eaf5eb, #fffdf5);
   color: #24452f;
-  background: linear-gradient(135deg,#eaf5eb,#fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 25px 18px;
-  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
   background: white;
+  padding: 30px 22px;
+  border-radius: 22px;
+  text-align: center;
   box-shadow: 0 8px 30px #183c2020;
+  border: 2px solid #dfc477;
 }
 
-.hidden { display: none !important; }
+.tree {
+  font-size: 76px;
+  margin: 5px 0;
+  filter: drop-shadow(0 5px 5px #8885);
+}
 
-h1 { text-align:center; color:#18733d; }
-.intro { text-align:center; line-height:1.6; }
+h1 {
+  color: #18733d;
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.subtitle {
+  color: #98701e;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.instructions {
+  line-height: 1.6;
+  margin: 22px 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #d8c17e;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+  color: #24452f;
+}
 
 button {
-  border:0;
-  border-radius:9px;
-  padding:11px 14px;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:disabled { opacity:.45; cursor:not-allowed; }
-
-.yes { background:#21834b; }
-.no { background:#bd3540; }
-.gold-button {
-  background:linear-gradient(135deg,#e9c66d,#a87519);
-  color:#172b1c;
-  padding:15px 22px;
-  font-size:17px;
-  box-shadow:0 4px 15px #b78a3155;
-}
-.back-button { background:#42634c; }
-
-.child {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #eee;
-}
-.name { font-weight:bold; }
-.actions { display:flex; gap:6px; flex-wrap:wrap; }
-.status { font-size:12px; font-weight:bold; }
-.confirmed { color:#21834b; }
-.declined { color:#bd3540; }
-#message { text-align:center; margin-top:15px; }
-
-/* CHRISTMAS TREE PAGE */
-.tree-page {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  text-align:center;
-  color:white;
-  background:linear-gradient(180deg,#06152f 0%,#102b50 55%,#dcecff 100%);
-  border:2px solid #d8b45c;
-}
-.tree-page::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background-image:
-    radial-gradient(2px 2px at 10% 15%,white 98%,transparent),
-    radial-gradient(2px 2px at 30% 35%,#ffe9a6 98%,transparent),
-    radial-gradient(2px 2px at 55% 12%,white 98%,transparent),
-    radial-gradient(2px 2px at 75% 28%,white 98%,transparent),
-    radial-gradient(2px 2px at 90% 50%,#ffe9a6 98%,transparent);
-  background-size:230px 190px;
-}
-.tree-page h1 { color:#ffe6a0; font-size:27px; }
-.tree-subtitle { color:#ffe6a0; font-style:italic; }
-
-.star {
-  font-size:64px;
-  filter:drop-shadow(0 0 12px gold);
-  margin-top:12px;
-}
-.tree { max-width:680px; margin:auto; position:relative; }
-#tree-branches {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:0 4px;
-}
-.branch-row {
-  display:grid;
-  justify-content:center;
-  align-items:center;
-  gap:clamp(2px,1.3vw,12px);
-  min-height:75px;
-  padding:9px 5px;
-  margin-top:-5px;
-  border-radius:48% 48% 18% 18% / 25% 25% 18% 18%;
-  background:
-    radial-gradient(ellipse at 25% 25%,#4c9a50 0 2px,transparent 3px),
-    linear-gradient(135deg,#0d6532,#1b793c 48%,#064522);
-  box-shadow:inset 0 8px 12px #ffffff20,0 7px 8px #123b2025;
-}
-.branch-row:nth-child(1) { width:24%; }
-.branch-row:nth-child(2) { width:43%; }
-.branch-row:nth-child(3) { width:62%; }
-.branch-row:nth-child(4) { width:82%; }
-.branch-row:nth-child(5) { width:100%; }
-
-.bauble {
-  width:clamp(30px,7.5vw,57px);
-  height:clamp(30px,7.5vw,57px);
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  justify-self:center;
-  position:relative;
-  padding:3px;
-  color:white;
-  font-size:clamp(7px,1.5vw,11px);
-  line-height:1.05;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-  text-align:center;
-  border:2px solid #f8e4a4;
-  box-shadow:inset -5px -6px 9px #0004,inset 4px 4px 8px #fff7;
-}
-.bauble:nth-child(4n+1) { background:radial-gradient(circle at 30% 25%,#ffb0a7,#d51e2d 55%,#7d0716); }
-.bauble:nth-child(4n+2) { background:radial-gradient(circle at 30% 25%,#fff0a0,#d99b18 55%,#80500b); }
-.bauble:nth-child(4n+3) { background:radial-gradient(circle at 30% 25%,#9be8ff,#167fc0 55%,#06406c); }
-.bauble:nth-child(4n) { background:radial-gradient(circle at 30% 25%,#a9f2b1,#168b45 55%,#07532b); }
-.bauble.confirmed {
-  animation:glow 1.8s ease-in-out infinite alternate;
-  box-shadow:0 0 10px #ffe77b,0 0 20px #ffe77b;
-}
-.bauble.empty { opacity:.65; }
-@keyframes glow {
-  from { filter:brightness(1); }
-  to { filter:brightness(1.5); }
-}
-.trunk {
-  width:65px;
-  height:55px;
-  margin:auto;
-  background:linear-gradient(90deg,#59351e,#a36a36,#684020);
-}
-.tree::after {
-  content:"";
-  display:block;
-  width:240px;
-  height:50px;
-  margin:-5px auto 20px;
-  background:radial-gradient(ellipse,#fff 0%,#eef7ff 55%,#c9dff2 100%);
-  border-radius:50%;
-  box-shadow:0 0 25px #ffffffaa;
-}
-.tree-message { color:#ffe6a0; font-style:italic; }
-
-.countdowns {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin:22px auto;
-}
-.countdown-box {
-  background:#092b20;
-  color:#ffe6a0;
-  border:2px solid #e6bd61;
-  border-radius:15px;
-  padding:13px;
-  width:min(100%,280px);
-}
-.countdown-box h3 { font-size:16px; }
-.countdown-box p { font-size:17px; font-weight:bold; }
-
-.snowflakes {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  color:white;
-  font-size:22px;
-  opacity:.65;
-  animation:snowfall 8s linear infinite;
-}
-@keyframes snowfall {
-  from { background-position:0 0; }
-  to { background-position:40px 300px; }
+  width: 100%;
+  margin-top: 15px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e9c66d, #a87519);
+  color: #172b1c;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-/* DRAW CONTROLS */
-.draw-controls {
-  max-width:440px;
-  margin:20px auto;
-  padding:18px;
-  border:1px solid #d8b45c;
-  border-radius:15px;
-  background:#092b20;
-  color:#ffe6a0;
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
-select {
-  width:100%;
-  padding:13px;
-  border-radius:8px;
-  margin:10px 0;
-  font-size:16px;
-}
-#draw-message { min-height:24px; }
 
-/* REVEAL PAGE */
-.reveal-page {
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  color:white;
-  border:2px solid #e5c36b;
-  background:
-    radial-gradient(ellipse at 50% 35%,#244b70 0%,#102744 50%,#061225 100%);
+#message {
+  min-height: 25px;
+  margin-top: 18px;
+  line-height: 1.5;
 }
-.reveal-page h1 {
-  color:#ffe5a0;
-  font-size:30px;
+
+.result {
+  display: none;
+  margin-top: 22px;
+  padding: 22px 12px;
+  border: 2px solid #dfc477;
+  border-radius: 15px;
+  background: #f5f9f2;
 }
-.village {
-  font-size:40px;
-  line-height:1.7;
-  margin:15px 0;
-  text-shadow:0 0 15px #fff6;
+
+.result h2 {
+  color: #18733d;
+  overflow-wrap: anywhere;
 }
-.santa-sky {
-  font-size:46px;
-  margin:20px 0;
-  animation:fly 5s ease-in-out infinite alternate;
-}
-@keyframes fly {
-  from { transform:translateX(-12px) translateY(0); }
-  to { transform:translateX(12px) translateY(-12px); }
-}
-.result-card {
-  margin:22px auto;
-  padding:22px 12px;
-  max-width:450px;
-  border:2px solid #e8c66e;
-  border-radius:18px;
-  background:#ffffff12;
-  box-shadow:0 0 25px #e8c66e44;
-}
-.result-card h2 { color:#ffe6a0; }
+
 .recipient {
-  font-size:30px;
-  font-weight:bold;
-  color:#ffe6a0;
-  overflow-wrap:anywhere;
-}
-.magic-message {
-  margin-top:25px;
-  font-size:18px;
-  line-height:1.7;
-  color:#fff0c5;
-}
-.reveal-page .countdown-box { margin:15px auto; }
-.snow {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  opacity:.6;
-  background-image:
-    radial-gradient(3px 3px at 20% 20%,white 98%,transparent),
-    radial-gradient(2px 2px at 70% 40%,white 98%,transparent),
-    radial-gradient(3px 3px at 45% 80%,white 98%,transparent);
-  background-size:130px 150px;
-  animation:snowfall 8s linear infinite;
+  font-size: 30px;
+  font-weight: bold;
+  color: #a87519;
+  overflow-wrap: anywhere;
 }
 
-@media(max-width:480px) {
-  .container { padding:20px 12px; }
-  .branch-row { min-height:62px; padding:7px 2px; }
-  .bauble { border-width:1px; }
-  .child { align-items:flex-start; }
+.footer {
+  margin-top: 25px;
+  color: #98701e;
+  font-size: 14px;
+}
+
+.snow {
+  color: #d4b75f;
+  font-size: 20px;
+  letter-spacing: 8px;
+  margin-top: 15px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1 -->
-<main id="join-page" class="container">
-  <h1>🎄 Christmas Secret Santa 🎄</h1>
-  <p class="intro">
-    <strong>Would your child like to join our Secret Santa?</strong><br>
-    Please find your child's name below and choose whether they would like to take part.
+<main class="container">
+
+  <div class="tree">🎄</div>
+
+  <h1>The Willows</h1>
+  <h2>Christmas Name Draw</h2>
+
+  <p class="subtitle">
+    A little Christmas magic for everyone!
   </p>
-  <div id="children">Loading children...</div>
-  <p id="message"></p>
-  <footer>🎁 Let the Christmas magic begin! 🎁</footer>
+
+  <div class="snow">❄ ✨ ❄ ✨ ❄</div>
+
+  <p class="instructions">
+    Choose your child's name below and press
+    <strong>DRAW A NAME</strong> to discover
+    who they will buy a Christmas present for.
+  </p>
+
+  <label for="child-select">Your child's name</label>
+
+  <select id="child-select">
+    <option value="">Loading children...</option>
+  </select>
+
+  <button id="draw-button" disabled>
+    DRAW A NAME 🎁
+  </button>
+
+  <p id="message">Loading the confirmed children...</p>
+
+  <div class="result" id="result">
+    <p>Your child will buy a present for:</p>
+    <div class="recipient" id="recipient-name"></div>
+    <h2>🎁 Merry Christmas! 🎄</h2>
+  </div>
+
+  <div class="footer">
+    Every child gets one special Christmas match! ❤️
+  </div>
+
 </main>
 
-<!-- PAGE 2 -->
-<section id="christmas-tree-page" class="container tree-page hidden">
-  <h1>THE WILLOWS FAMILY CHRISTMAS TREE</h1>
-  <p class="tree-subtitle">Together, we make Christmas magic!</p>
+<script>
+const SUPABASE_URL =
+  "https://rlhtlkngyjxgsfmuzaed.supabase.co";
 
-  <div class="star">⭐</div>
-  <div class="tree">
-    <div id="tree-branches"></div>
-    <div class="trunk"></div>
-  </div>
-
-  <div class="snowflakes" aria-hidden="true">❄　❅　❄　❆　❅　❄　❆</div>
-
-  <div class="countdowns">
-    <div class="countdown-box">
-      <h3>🎅 Until the drawing opens</h3>
-      <p id="draw-countdown">Loading...</p>
-    </div>
-    <div class="countdown-box">
-      <h3>🎄 Until Christmas celebration</h3>
-      <p id="party-countdown">Loading...</p>
-    </div>
-  </div>
-
-  <p class="tree-message">
-    Every child adds a little sparkle to our Christmas tree! ✨
-  </p>
-  <p id="tree-status">Loading our Christmas magic...</p>
-
-  <div class="draw-controls">
-    <h2>🎁 Your Secret Santa Draw</h2>
-    <p>Select your own child below, then press the button to reveal their Secret Santa match.</p>
-    <select id="child-select">
-      <option value="">Choose your child...</option>
-    </select>
-    <p id="draw-message">The drawing opens on 2 December at 16:00.</p>
-    <button id="draw-button" class="gold-button" disabled>
-      START RANDOM DRAW
-    </button>
-  </div>
-</section>
-
-<!-- PAGE 3 -->
-<section id="reveal-page" class="container reveal-page hidden">
-  <div class="snow"></div>
-  <h1>🎄 Your Christmas Secret Santa 🎄</h1>
-  <p class="tree-subtitle">A little Christmas magic just for you!</p>
-
-  <div class="santa-sky">🌙 ⭐ 🛷🎅🏻🦌🦌</div>
-
-  <div class="village">
-    ❄️ 🏠 🏡 🏠 ❄️<br>
-    🏘️ 🎄 🏠 🎄 🏘️
-  </div>
-
-  <div class="result-card">
-    <p>Your child:</p>
-    <h2 id="giver-name">Loading...</h2>
-    <p>will buy a Christmas present for...</p>
-    <div class="recipient" id="recipient-name">Loading...</div>
-    <p>🎁 Let the secret gift magic begin! 🎁</p>
-  </div>
-
-  <div class="countdown-box">
-    <h3>🎄 Until our Christmas celebration</h3>
-    <p id="reveal-party-countdown">Loading...</p>
-  </div>
-
-  <div class="magic-message">
-    May your Christmas be filled with joy, laughter and a little magic!
-    <br><strong>Merry Christmas!</strong> 🎄
-  </div>
-</section>
-
-  <script>
-const SUPABASE_URL = "https://rlhtlkngyjxgsfmuzaed.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_onBl8SMexD-NR2-ZZSaBkw_gBaclOwf";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_onBl8SMexD-NR2-ZZSaBkw_gBaclOwf";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
-const DRAW_DATE = new Date("2026-12-03T17:00:00Z");
-const PARTY_DATE = new Date("2026-12-18T15:15:00Z");
-
-let confirmedChildren = [];
-
-function showPage(page) {
-  document.getElementById("join-page").classList.add("hidden");
-  document.getElementById("christmas-tree-page").classList.add("hidden");
-  document.getElementById("reveal-page").classList.add("hidden");
-  document.getElementById(page).classList.remove("hidden");
-  window.scrollTo(0, 0);
-}
-
-function formatCountdown(target) {
-  const diff = target.getTime() - Date.now();
-
-  if (diff <= 0) return "The time has arrived!";
-
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
-
-  return `${days} days • ${hours} hours • ${minutes} minutes • ${seconds} seconds`;
-}
-
-function updateCountdowns() {
-  const drawText = document.getElementById("draw-countdown");
-  const partyText = document.getElementById("party-countdown");
-  const revealParty = document.getElementById("reveal-party-countdown");
-  const button = document.getElementById("draw-button");
-  const message = document.getElementById("draw-message");
-
-  drawText.textContent = formatCountdown(DRAW_DATE);
-  partyText.textContent = formatCountdown(PARTY_DATE);
-  revealParty.textContent = formatCountdown(PARTY_DATE);
-
-  if (Date.now() >= DRAW_DATE.getTime()) {
-    button.disabled = false;
-    message.textContent = "The drawing is OPEN! Choose your child and press the button.";
-  } else {
-    button.disabled = true;
-    message.textContent = "The drawing opens in " + formatCountdown(DRAW_DATE);
-  }
-}
+const select = document.getElementById("child-select");
+const button = document.getElementById("draw-button");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
 
 async function loadChildren() {
-  const list = document.getElementById("children");
+  button.disabled = true;
 
   const { data, error } = await db
     .from("participants")
-    .select("child_name, participation_status")
+    .select("child_name")
+    .eq("confirmed", true)
     .order("child_name");
 
   if (error) {
-    list.textContent = "Could not load the list. Please refresh.";
+    select.innerHTML =
+      '<option value="">Could not load children</option>';
+    message.textContent =
+      "Could not load the list. Please refresh the page.";
     return;
   }
 
-  confirmedChildren = data.filter(
-    child => child.participation_status === "confirmed"
-  );
+  if (!data || data.length !== 10) {
+    select.innerHTML =
+      '<option value="">Participant list unavailable</option>';
+    message.textContent =
+      "The list must contain exactly 10 confirmed children. Please contact the organiser.";
+    return;
+  }
 
-  const select = document.getElementById("child-select");
-  select.innerHTML = '<option value="">Choose your child...</option>';
+  select.innerHTML =
+    '<option value="">Choose your child...</option>';
 
-  confirmedChildren.forEach(child => {
+  data.forEach(child => {
     const option = document.createElement("option");
     option.value = child.child_name;
     option.textContent = child.child_name;
     select.appendChild(option);
   });
 
-  const savedName = localStorage.getItem("willows_child_name");
-  if (savedName && confirmedChildren.some(c => c.child_name === savedName)) {
-    select.value = savedName;
-  }
-
-  list.innerHTML = "";
-
-  data.forEach(child => {
-    const row = document.createElement("div");
-    row.className = "child";
-
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = child.child_name;
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    if (child.participation_status === "pending") {
-      const yes = document.createElement("button");
-      yes.className = "yes";
-      yes.textContent = "CONFIRM";
-      yes.onclick = () => respond(child.child_name, "confirmed");
-
-      const no = document.createElement("button");
-      no.className = "no";
-      no.textContent = "DECLINE";
-      no.onclick = () => respond(child.child_name, "declined");
-
-      actions.append(yes, no);
-    } else if (child.participation_status === "confirmed") {
-      const status = document.createElement("span");
-      status.className = "status confirmed";
-      status.textContent = "✓ CONFIRMED";
-
-      const choose = document.createElement("button");
-      choose.className = "yes";
-      choose.textContent = "THIS IS MY CHILD";
-      choose.onclick = () => {
-        localStorage.setItem("willows_child_name", child.child_name);
-        select.value = child.child_name;
-        showPage("christmas-tree-page");
-        loadChristmasTree();
-      };
-
-      actions.append(status, choose);
-    } else {
-      const status = document.createElement("span");
-      status.className = "status declined";
-      status.textContent = "✕ DECLINED";
-      actions.append(status);
-    }
-
-    row.append(name, actions);
-    list.append(row);
-  });
-
-  if (savedName && confirmedChildren.some(c => c.child_name === savedName)) {
-    showPage("christmas-tree-page");
-    loadChristmasTree();
-  }
+  message.textContent =
+    "All 10 children are ready for the draw!";
+  button.disabled = false;
 }
 
-async function respond(name, answer) {
-  if (!confirm("Are you sure? This choice cannot be changed later.")) return;
-
-  const { data, error } = await db
-    .from("participants")
-    .update({
-      participation_status: answer,
-      confirmed: answer === "confirmed"
-    })
-    .eq("child_name", name)
-    .eq("participation_status", "pending")
-    .select("child_name");
-
-  if (error || !data || data.length === 0) {
-    document.getElementById("message").textContent =
-      "Your choice could not be saved. Please contact the organiser.";
-    return;
-  }
-
-  if (answer === "confirmed") {
-    localStorage.setItem("willows_child_name", name);
-    await loadChildren();
-    showPage("christmas-tree-page");
-    await loadChristmasTree();
-  } else {
-    document.getElementById("message").textContent =
-      "Thank you. Your choice has been saved.";
-    await loadChildren();
-  }
-}
-
-async function loadChristmasTree() {
-  const area = document.getElementById("tree-branches");
-  const status = document.getElementById("tree-status");
-
-  const { data, error } = await db
-    .from("participants")
-    .select("child_name, participation_status")
-    .order("child_name");
-
-  if (error) {
-    status.textContent = "Could not load the tree. Please refresh.";
-    return;
-  }
-
-  area.innerHTML = "";
-
-  const rowSizes = [1, 3, 5, 7, 11];
-  let index = 0;
-
-  rowSizes.forEach(size => {
-    const row = document.createElement("div");
-    row.className = "branch-row";
-    row.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
-
-    for (let i = 0; i < size; i++) {
-      const child = data[index++];
-      const bauble = document.createElement("div");
-      bauble.className = "bauble";
-
-      if (child && child.participation_status === "confirmed") {
-        bauble.classList.add("confirmed");
-        bauble.textContent = child.child_name;
-        bauble.title = child.child_name;
-      } else {
-        bauble.classList.add("empty");
-        bauble.textContent = "✦";
-      }
-
-      row.appendChild(bauble);
-    }
-
-    area.appendChild(row);
-  });
-
-  status.textContent =
-    `${data.length} little Christmas stars in The Willows family!`;
-}
-
-document.getElementById("child-select").addEventListener("change", event => {
-  if (event.target.value) {
-    localStorage.setItem("willows_child_name", event.target.value);
-  }
+select.addEventListener("change", () => {
+  result.style.display = "none";
 });
 
-document.getElementById("draw-button").addEventListener("click", async () => {
-  const childName = document.getElementById("child-select").value;
-  const button = document.getElementById("draw-button");
-  const message = document.getElementById("draw-message");
+button.addEventListener("click", async () => {
+  const childName = select.value;
 
   if (!childName) {
-    message.textContent = "Please select your child first.";
-    return;
-  }
-
-  if (Date.now() < DRAW_DATE.getTime()) {
-    message.textContent = "The drawing is not open yet.";
+    message.textContent = "Please choose your child's name first.";
     return;
   }
 
   button.disabled = true;
-  button.textContent = "DRAWING YOUR SECRET SANTA...";
+  button.textContent = "DRAWING... 🎄";
   message.textContent = "Please wait. Christmas magic is happening!";
+  result.style.display = "none";
 
-  const { data, error } = await db.functions.invoke(
-    "Class-SECRET-Santa",
-    { body: { child_name: childName } }
-  );
+  try {
+    const { data, error } = await db.functions.invoke(
+      "Class-SECRET-Santa",
+      {
+        body: { child_name: childName }
+      }
+    );
 
-  if (error || !data || !data.success) {
+    if (error || !data || !data.success) {
+      throw new Error(
+        (data && data.error) ||
+        (error && error.message) ||
+        "The draw could not be completed."
+      );
+    }
+
+    document.getElementById("recipient-name").textContent =
+      data.recipient_name;
+
+    result.style.display = "block";
     message.textContent =
-      (data && data.error) || error?.message ||
-      "Something went wrong. Please try again.";
+      "Your Christmas name has been drawn successfully!";
+
+    button.textContent = "NAME DRAWN ✓";
+
+  } catch (err) {
+    message.textContent = err.message;
     button.disabled = false;
-    button.textContent = "START RANDOM DRAW";
-    return;
+    button.textContent = "DRAW A NAME 🎁";
   }
-
-  localStorage.setItem("willows_child_name", childName);
-  document.getElementById("giver-name").textContent = childName;
-  document.getElementById("recipient-name").textContent =
-    data.recipient_name;
-
-  showPage("reveal-page");
 });
 
-updateCountdowns();
-setInterval(updateCountdowns, 1000);
 loadChildren();
 </script>
 
